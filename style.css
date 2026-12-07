@@ -365,7 +365,7 @@ a.work:hover, a.work:focus-visible { color: var(--blue); }
    ③ 3D 컴퓨터가 한 바퀴 돌며 카메라가 화면으로 다가가 모니터가 화면을 꽉 채움 (hero-pc.js)
    ④ 모니터 색 = 다음 섹션 파랑 → 파란 막이 덮이며 소개 섹션으로 그대로 이어짐 */
 .hero { position: relative; height: 320vh; }
-.hero__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+.hero__stage { position: sticky; top: 0; height: 100vh; overflow: hidden; background: #fbfaf9; } /* 2026-12-06 레퍼런스 배경색 */
 .hero__pc { position: absolute; inset: 0; }
 .hero__pc canvas { display: block; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s var(--ease); touch-action: pan-y; }
 .hero__pc.is-ready canvas { opacity: 1; }
@@ -382,18 +382,66 @@ a.work:hover, a.work:focus-visible { color: var(--blue); }
 /* 양옆 가운데 작은 단어 */
 .hero__side {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 1;
-  font-family: var(--font-pixel); font-size: 16px; line-height: 1; pointer-events: none;
+  font-family: var(--font-pixel); font-size: 12px; line-height: 1; pointer-events: none;
 }
 .hero__side--left { left: var(--page-x); }
 .hero__side--right { right: var(--page-x); }
-/* 왼쪽 아래 큰 문장 */
+/* 레퍼런스 배치 (2026-12-06 v2, 참고: The Design Office of David McGillivray 첫 화면)
+   상자 없이 네 귀퉁이에 글자만: 왼쪽 위 안내 · 오른쪽 위 도구 · 왼쪽 아래 상태 · 오른쪽 아래 카트리지 목록
+   위아래 32px, 좌우는 사이트 여백(--page-x), 글자 16px Pretendard. 고른 것만 옅은 테두리 상자 */
 .hero__statement {
-  position: absolute; left: var(--page-x); bottom: clamp(24px, 4vh, 48px); z-index: 1;
-  font-family: var(--font-pixel); font-weight: 400;
-  font-size: clamp(28px, 3.1vw, 56px); line-height: 1.12; letter-spacing: -0.01em;
-  pointer-events: none;
+  position: absolute; left: var(--page-x); bottom: 32px; z-index: 1;
 }
-.hero__statement span { display: block; }
+.hero__card { width: min(340px, calc(100vw - 2 * var(--page-x))); }
+.hero__status {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 8px;
+  font-size: 14px; line-height: 1; color: var(--content-subtle);
+}
+.hero__status [data-st="slot"]::before { content: "·"; margin-right: 8px; }
+.hero__dot { width: 8px; height: 8px; border-radius: 50%; background: #b7bac4; transition: background 0.3s; }
+.hero__card.is-on .hero__dot { background: var(--lime); box-shadow: 0 0 0 3px rgba(188, 240, 21, 0.25); }
+.hero__kicker { margin-bottom: 4px; font-size: 14px; line-height: 1.4; color: var(--blue); }
+.hero__head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.hero__sub { font-size: 14px; line-height: 1.4; color: var(--content-subtle); }
+.hero__title { font-family: var(--font-body); font-weight: 400; font-size: 16px; line-height: 1.4; }
+.hero__desc { margin-top: 2px; font-size: 16px; line-height: 1.4; color: var(--content-subtle); word-break: keep-all; }
+.hero__keys { margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--content-subtle); }
+.hero__btns { display: flex; gap: 4px; margin-top: 12px; margin-left: -12px; }
+/* 글자 단추: 평소엔 글자만, 마우스를 올리거나 고른 것은 옅은 테두리 상자 (레퍼런스 "Projects") */
+.hero__btn, .hero__tool, .hero__list button {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 12px; border-radius: 10px;
+  font-size: 16px; font-weight: 400; line-height: 1; color: var(--content);
+  background: transparent; border: 1px solid transparent;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.hero__btn:hover, .hero__tool:hover, .hero__list button:hover,
+.hero__btn--dark, .hero__tool[aria-expanded="true"], .hero__list button.is-in, .hero__list button.is-pick {
+  background: #fff; border-color: rgba(30, 30, 30, 0.1);
+}
+.hero__btn:focus-visible, .hero__tool:focus-visible, .hero__list button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.hero__list {
+  position: absolute; right: var(--page-x); bottom: 32px; z-index: 1; margin-right: -12px;
+  display: flex; gap: 4px; list-style: none;
+}
+.hero__list i { font-style: normal; font-size: 14px; color: var(--content-subtle); }
+.hero__list button.is-in i, .hero__list button.is-pick i { color: var(--blue); }
+
+.hero__hint {
+  position: absolute; left: var(--page-x); top: 32px; z-index: 1;
+  font-size: 16px; line-height: 1.4; color: var(--content); pointer-events: none;
+}
+.hero__tools { position: absolute; right: var(--page-x); top: 24px; z-index: 3; display: flex; gap: 4px; margin-right: -12px; }
+.hero__credits {
+  position: absolute; right: var(--page-x); top: 72px; z-index: 3; width: min(360px, calc(100vw - 2 * var(--page-x)));
+  padding: 20px; border-radius: 16px; background: #fff; border: 1px solid rgba(30, 30, 30, 0.1);
+  box-shadow: 0 12px 32px rgba(30, 34, 60, 0.12); font-size: 14px; line-height: 1.6; color: #4a4d58;
+}
+.hero__credits p + p { margin-top: 8px; }
+.hero__credits a { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+.hero__credits-title { font-size: 14px; font-weight: 600; color: var(--content); }
+.hero__credits .hero__tool { margin-top: 12px; margin-left: -12px; }
+.hero__pc.is-dragging canvas { cursor: grabbing; }
 /* 마지막에 덮이는 파란 막 (다음 섹션과 같은 색) */
 .hero__fill { position: absolute; inset: 0; z-index: 2; background: var(--blue); opacity: 0; pointer-events: none; }
 @media (max-width: 768px) {
@@ -402,7 +450,10 @@ a.work:hover, a.work:focus-visible { color: var(--blue); }
   /* hero-pc.js가 계산한 자리: 단어 · 컴퓨터 · 문장을 한 덩어리로 가운데 */
   .hero__stage.is-stacked .hero__side { top: var(--side-top); transform: none; }
   .hero__stage.is-stacked .hero__statement { top: var(--st-top); bottom: auto; }
-  .hero__statement { font-size: 24px; }
+  .hero__title { font-size: 20px; }
+  .hero__desc { display: none; }
+  .hero__list, .hero__hint { display: none; }
+  .hero__tools { top: 88px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero { height: auto; }

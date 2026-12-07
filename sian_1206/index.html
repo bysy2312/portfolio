@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screens that need no instructions. — Console</title>
+  <!-- 시안 폴더: 이미지·글꼴·공용 파일은 홈페이지 폴더 것을 그대로 씀 (base = 한 단계 위) -->
+  <base href="../" />
+  <!-- 글꼴: Pretendard(본문) + Galmuri(픽셀 라벨/제목) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="sian_1206/sian.css" />
+</head>
+<body class="sian sian--console">
+  <!-- 픽셀 마우스 커서 (모양은 script.js에서 그림) -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <svg class="cursor__arrow" id="cursorArrow"></svg>
+    <span class="cursor__label" id="cursorLabel"></span>
+  </div>
+
+  <!-- 시안 GNB: dmcg.co 배치 (왼쪽 About·Contact 겹창 / 가운데 세 줄 제목 / 오른쪽 Console·Catalog·소리) -->
+  <header class="sg">
+    <nav class="sg__side" aria-label="소개와 연락">
+      <button type="button" class="sg__btn" data-about aria-expanded="false" aria-controls="sianAbout">About</button>
+      <button type="button" class="sg__btn" data-contact aria-expanded="false">Contact</button>
+    </nav>
+    <a class="sg__title" href="sian_1206/index.html">Screens that<br>need no<br>instructions.</a>
+    <nav class="sg__side sg__side--right" aria-label="페이지">
+      <a href="sian_1206/index.html" aria-current="page">Console</a>
+      <a href="sian_1206/catalog.html">Catalog</a>
+        <button type="button" class="sfx-toggle" id="sfxToggle" aria-pressed="false" aria-label="효과음 켜기">
+          <svg viewBox="0 0 9 9" aria-hidden="true">
+            <rect x="1" y="3" width="2" height="3"/><rect x="3" y="2" width="1" height="5"/><rect x="4" y="1" width="1" height="7"/>
+            <g class="w"><rect x="6" y="3" width="1" height="3"/><rect x="7" y="1" width="1" height="1"/><rect x="8" y="2" width="1" height="5"/><rect x="7" y="7" width="1" height="1"/></g>
+            <g class="x"><rect x="6" y="3" width="1" height="1"/><rect x="8" y="3" width="1" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="6" y="5" width="1" height="1"/><rect x="8" y="5" width="1" height="1"/></g>
+          </svg>
+        </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1페이지: 게임기만. 스크롤 없음, 메뉴 버튼으로만 2페이지로 -->
+    <section class="hero" id="top">
+      <div class="hero__stage">
+        <!-- 3D 투명 게임기 + 카트리지 (hero-pc.js): 카트리지를 끌어 위 슬롯에 꽂으면 화면에 작업이 뜸 -->
+        <div class="hero__pc" id="heroPc">
+          <canvas id="heroPcCanvas" role="img" aria-label="투명한 휴대용 게임기와 작업 카트리지 3개. 카트리지를 꽂으면 화면에 작업이 뜨고, OK로 상세페이지를 열 수 있어요."></canvas>
+          <div class="hero__pc-keys">
+            <button type="button" data-pc="prev">이전 화면</button>
+            <button type="button" data-pc="ok">선택</button>
+            <button type="button" data-pc="next">다음 화면</button>
+            <button type="button" data-pc="knob">화면 색 바꾸기</button>
+            <button type="button" data-pc="disk:yeolnayo">열나요 카트리지 꽂기</button>
+            <button type="button" data-pc="disk:piccha">Piccha 카트리지 꽂기</button>
+            <button type="button" data-pc="disk:bebedepino">베베드피노 카트리지 꽂기</button>
+          </div>
+        </div>
+
+        <p class="hero__hint sg-corner sg-corner--left">카트리지를 골라 위 슬롯에 꽂아 보세요</p>
+        <p class="sg-corner sg-corner--right">UX/UI Designer, Seoul</p>
+
+        <div class="hero__fill" aria-hidden="true"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 애니메이션 라이브러리 (무료, 설치 없이 불러오기) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrambleTextPlugin.min.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/Draggable.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/InertiaPlugin.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.17/dist/lenis.min.js"></script>
+  <script src="sfx.js"></script>
+  <script src="sian_1206/script.js"></script>
+  <script src="sian_1206/sian-ui.js"></script>
+  <script src="sian_1206/sian-mobile.js"></script>
+  <!-- 3D 라이브러리(Three.js): 설치 없이 CDN에서 불러옴 -->
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="sian_1206/hero-pc.js"></script>
+</body>
+</html>
