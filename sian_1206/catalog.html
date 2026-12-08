@@ -53,8 +53,14 @@
     <div class="cat__grid" data-lenis-prevent aria-label="바둑판 보기" hidden></div>
     <nav class="cat__letters" aria-label="글자로 이동" hidden><span class="cat__letter-ring" aria-hidden="true"></span></nav>
 
-    <p class="sg-corner sg-corner--left">UX/UI · 상세페이지 · BX</p>
+    <p class="sg-corner sg-corner--left">UX/UI · 상세페이지 · Banner · BX</p>
     <div class="cat__bar">
+      <!-- 2026-12-08: 바둑판 보기 필터 (레퍼런스 dmcg.co/archive?view=grid 하단 가운데) -->
+      <div class="cat__filters" role="group" aria-label="분야로 거르기" hidden>
+        <button type="button" class="cat__chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="cat__chip" data-filter="uxui" aria-pressed="false">UX/UI</button>
+        <button type="button" class="cat__chip" data-filter="banner" aria-pressed="false">Banner</button>
+      </div>
       <button type="button" class="cat__view" data-view="grid" aria-label="바둑판 보기">
         <svg viewBox="0 0 20 14" aria-hidden="true"><rect x="0.5" y="0.5" width="8" height="5.5" rx="1"/><rect x="11.5" y="0.5" width="8" height="5.5" rx="1"/><rect x="0.5" y="8" width="8" height="5.5" rx="1"/><rect x="11.5" y="8" width="8" height="5.5" rx="1"/></svg>
       </button>

@@ -12,7 +12,7 @@
 import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { RodBuilder, sheet, mergeSheets, roundedRect, circle } from "../hero-glass-geo.js";
+import { RodBuilder, sheet, mergeSheets, roundedRect, circle, fillet } from "../hero-glass-geo.js";
 import {
   BACKDROP_FRAG, BACKDROP_VERT, BRIGHT_FRAG, COPY_FRAG, FINAL_FRAG,
   ROD_FRAG, ROD_VERT, ROOM_BAKE_FRAG, SCREEN_VERT, SHEET_FRAG, SHEET_VERT, STREAK_FRAG,
@@ -182,37 +182,41 @@ function canvasTex(w, h, draw) {
 const root = new THREE.Group();
 scene.add(root);
 const consoleG = new THREE.Group();
-consoleG.position.set(-46, 0, 0);
+consoleG.position.set(-63, 0, 0); // 2026-12-08: 카트리지와 간격 넓힘 (-46 → -63, 레퍼런스 비율: 간격 ≈ 게임기 폭의 1/3)
 consoleG.rotation.set(-0.07, 0.24, 0.02);
 root.add(consoleG);
 const bounce = new THREE.Group();
 consoleG.add(bounce);
 
 // 본체 치수 (mm): 너비 84 · 높이 140 · 두께 24, 네 모서리 같은 둥글기
-const HW = 42, HH = 70, R = 11, ZF = 12, ZB = -12;
+const HW = 42, HH = 70, R = 6, RB = 16, ZF = 12, ZB = -12; // 2026-12-08: 레퍼런스처럼 위 모서리는 작게(6), 아래 두 모서리만 크게(16)
+// 본체 외곽: 안쪽으로 inset만큼 들어간 둥근 사각형 (아래 두 모서리 RB, 위 두 모서리 R)
+const bodyRect = (inset) => fillet(
+  [[HW - inset, -(HH - inset)], [HW - inset, HH - inset], [-(HW - inset), HH - inset], [-(HW - inset), -(HH - inset)]],
+  [RB - inset, R - inset, R - inset, RB - inset], true);
 
 /* 유리: 뒤쪽 묶음(뒤판·뒤 테두리·옆벽·나사 기둥·배터리 칸) / 앞쪽 묶음(앞판·앞 테두리·버튼 테·화면 창) */
 const glassA = new RodBuilder();
-glassA.add(roundedRect(0, 0, HW - 2.6, HH - 2.6, R - 2.6), { hw: 2.6, hh: 2.4, rc: 2.3, zc: ZB + 2.4 }, true);
-glassA.add(roundedRect(0, 0, HW - 1.3, HH - 1.3, R - 1.3), { hw: 1.3, hh: 9.6, rc: 1.2, zc: 0 }, true);
+glassA.add(bodyRect(2.6), { hw: 2.6, hh: 2.4, rc: 2.3, zc: ZB + 2.4 }, true);
+glassA.add(bodyRect(1.3), { hw: 1.3, hh: 9.6, rc: 1.2, zc: 0 }, true);
 for (const [sx, sy] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) {
-  glassA.add(circle(sx * (HW - 7), sy * (HH - 7), 2.6, 0.5), { hw: 0.9, hh: 9, rc: 0.85, zc: -1, seg: 4 }, true);
+  glassA.add(circle(sx * (HW - (sy < 0 ? 10 : 7)), sy * (HH - (sy < 0 ? 10 : 7)), 2.6, 0.5), { hw: 0.9, hh: 9, rc: 0.85, zc: -1, seg: 4 }, true);
 }
 glassA.add(roundedRect(0, -40, 27, 20, 5), { hw: 0.9, hh: 0.9, rc: 0.85, zc: ZB + 1.6, seg: 4 }, true);
 glassA.add([[-HW + 3, 8], [HW - 3, 8]], { hw: 0.8, hh: 4, rc: 0.75, zc: -6, seg: 4 });
-const glassASheets = mergeSheets([sheet(roundedRect(0, 0, HW, HH, R), ZB, ZB + 1.6)]);
+const glassASheets = mergeSheets([sheet(bodyRect(0), ZB, ZB + 1.6)]);
 
 const DPAD = { x: -20, y: -20 };
-const BTN_A = { x: 25, y: -14, r: 6.4 }, BTN_B = { x: 10, y: -22, r: 6.4 };
+const BTN_A = { x: 25, y: -14, r: 7.0 }, BTN_B = { x: 10, y: -22, r: 5.8 }; // 2026-12-08: 누르기 편하게 GO 6.4→7.0, 그만큼 BACK 6.4→5.8
 const PILLS = [{ x: -9, y: -44, id: "select" }, { x: 9, y: -44, id: "start" }];
 const SCR = { x: 0, y: 30, w: 60, h: 37.5 };
 const glassB = new RodBuilder();
-glassB.add(roundedRect(0, 0, HW - 2.6, HH - 2.6, R - 2.6), { hw: 2.6, hh: 2.4, rc: 2.3, zc: ZF - 2.4 }, true);
+glassB.add(bodyRect(2.6), { hw: 2.6, hh: 2.4, rc: 2.3, zc: ZF - 2.4 }, true);
 glassB.add(circle(DPAD.x, DPAD.y, 13.5, 0.6), { hw: 0.9, hh: 0.7, rc: 0.65, zc: ZF + 0.5, seg: 4 }, true);
 for (const b of [BTN_A, BTN_B]) glassB.add(circle(b.x, b.y, b.r + 1.6, 0.5), { hw: 0.8, hh: 0.7, rc: 0.65, zc: ZF + 0.5, seg: 4 }, true);
 for (const p of PILLS) glassB.add(roundedRect(p.x, p.y, 6.4, 2.4, 2.2), { hw: 0.6, hh: 0.6, rc: 0.55, zc: ZF + 0.4, seg: 3 }, true);
 glassB.add(roundedRect(SCR.x, SCR.y, SCR.w / 2 + 6, SCR.h / 2 + 6, 4), { hw: 0.9, hh: 0.6, rc: 0.55, zc: ZF + 0.4, seg: 4 }, true);
-const glassBSheets = mergeSheets([sheet(roundedRect(0, 0, HW, HH, R), ZF - 1.6, ZF)]);
+const glassBSheets = mergeSheets([sheet(bodyRect(0), ZF - 1.6, ZF)]);
 
 const glassGroups = [
   { rods: new THREE.Mesh(glassA.build(), rodMat()), sheets: new THREE.Mesh(glassASheets, sheetMat()), layer: L_GLASS_A, z: ZB },
@@ -247,24 +251,33 @@ const pcbTex = canvasTex(1024, Math.round((1024 * pcbH) / PCB.w), (ctx, w, h) =>
     ctx.fillStyle = "#8d9a98"; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
   }
   const pad = (x, y, r) => { const [px, py] = P(x, y); ctx.fillStyle = "#6c7979"; ctx.beginPath(); ctx.arc(px, py, r * k, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = "#5c6969"; ctx.beginPath(); ctx.arc(px, py, r * k * 0.55, 0, Math.PI * 2); ctx.fill(); };
-  pad(DPAD.x, DPAD.y, 12); pad(BTN_A.x, BTN_A.y, 7.5); pad(BTN_B.x, BTN_B.y, 7.5);
+  pad(DPAD.x, DPAD.y, 12); pad(BTN_A.x, BTN_A.y, BTN_A.r + 1.1); pad(BTN_B.x, BTN_B.y, BTN_B.r + 1.1);
   ctx.fillStyle = "rgba(255,255,255,0.7)";
   ctx.font = `600 ${3.2 * k}px ${FONT}`;
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
   for (const p of PILLS) { const [px, py] = P(p.x, p.y - 6); ctx.fillText(p.id.toUpperCase(), px, py); }
   ctx.font = `700 ${3.6 * k}px ${FONT}`;
-  { const [px, py] = P(BTN_A.x + 2, BTN_A.y - 10); ctx.fillText("A", px, py); }
-  { const [px, py] = P(BTN_B.x - 2, BTN_B.y - 10); ctx.fillText("B", px, py); }
+  // 2026-12-08 유저 테스트: A/B는 뜻이 없어 망설임 → GO / BACK
+  { const [px, py] = P(BTN_A.x + 2, BTN_A.y - 10); ctx.fillText("GO", px, py); }
+  { const [px, py] = P(BTN_B.x - 2, BTN_B.y - 10); ctx.fillText("BACK", px, py); }
   ctx.textAlign = "left"; ctx.font = `600 ${2.6 * k}px ${FONT}`;
-  { const [px, py] = P(-PCB.w / 2 + 4, PCB.y0 + 4); ctx.fillText("RFS-01  REV.B  ·  READ, FIX, SAVE.", px, py); }
+  { const [px, py] = P(-PCB.w / 2 + 10, PCB.y0 + 3.4); ctx.fillText("RFS-01  REV.B  ·  READ, FIX, SAVE.", px, py); }
   ctx.strokeStyle = "#3e4848"; ctx.lineCap = "round"; ctx.lineWidth = 1.6 * k;
   for (let i = 0; i < 6; i++) {
     const [ax, ay] = P(16 + i * 3.6, -56), [bx, by] = P(24 + i * 3.6, -46);
     ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
   }
 });
-noPick(rbox(PCB.w, pcbH, 1.6, 0.6, new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.5 }),
-  [0, (PCB.y0 + PCB.y1) / 2, PCB.z], bounce));
+// 2026-12-08: 기판도 본체 아래 큰 모서리를 따라 둥글게 잘림
+{
+  const pw = PCB.w / 2, rb = RB - (HW - pw), rt = 0.6;
+  const pts = fillet([[pw, PCB.y0], [pw, PCB.y1], [-pw, PCB.y1], [-pw, PCB.y0]], [rb, rt, rt, rb], true);
+  const geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y))), { depth: 1.6, bevelEnabled: false });
+  const pos = geo.attributes.position, uv = geo.attributes.uv;
+  for (let i = 0; i < pos.count; i++) uv.setXY(i, (pos.getX(i) + pw) / PCB.w, (pos.getY(i) - PCB.y0) / pcbH);
+  geo.translate(0, 0, PCB.z - 0.8);
+  bounce.add(noPick(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: pcbTex, roughness: 0.5 }))));
+}
 [[-22, 0, 16, 10], [8, 2, 12, 9], [26, -32, 9, 9], [-28, -44, 10, 6]].forEach(([x, y, w, h]) => {
   noPick(rbox(w, h, 2, 0.4, std("#3a3b40", 0.4), [x, y, PCB.z + 1.8], bounce));
   for (let i = 0; i < Math.floor(w / 2); i++) for (const sy of [-1, 1])
@@ -317,6 +330,23 @@ btnA.userData = { kind: "a", z0: keyZ };
 const btnB = cyl(BTN_B.r, 4, btnMat(LILAC), [BTN_B.x, BTN_B.y, keyZ]);
 btnB.userData = { kind: "b", z0: keyZ };
 bounce.add(btnA, btnB);
+// 2026-12-08: 버튼 윗면에도 GO / BACK 새김 (보는 순간 무슨 버튼인지 알게)
+function capLabel(btn, text, r) {
+  const t = canvasTex(256, 256, (ctx, w, h) => {
+    ctx.fillStyle = "rgba(58,50,92,0.78)";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = `800 ${text.length > 2 ? 64 : 92}px ${FONT}`;
+    ctx.letterSpacing = "2px";
+    ctx.fillText(text, w / 2, h / 2 + 4);
+  });
+  const m = noPick(new THREE.Mesh(new THREE.CircleGeometry(r * 0.92, 40),
+    new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })));
+  m.rotation.x = -Math.PI / 2; // 원기둥 윗면(로컬 +y = 앞쪽)을 보게
+  m.position.y = 2.02;
+  btn.add(m);
+}
+capLabel(btnA, "GO", BTN_A.r);
+capLabel(btnB, "BACK", BTN_B.r);
 const pills = PILLS.map((p) => {
   const m = new THREE.Mesh(new THREE.CapsuleGeometry(1.8, 7.6, 6, 16), std("#8b8e98", 0.55));
   m.rotation.set(Math.PI / 2, 0, Math.PI / 2 - 0.42);
@@ -464,6 +494,8 @@ function press(m, dir = 0) {
   sfx("key");
   const k = m.userData.kind;
   // 2026-12-06 유저 테스트 반영: 카트리지를 꽂은 뒤엔 A만이 아니라 아무 버튼(A·B·십자키·SELECT·START)이나 누르면 상세페이지로
+  // 2026-12-08: 단, BACK은 카트리지를 빼서 선반으로 되돌림
+  if (k === "b" && inserted && !busy) { clearInterval(loadTimer); return insertCart(inserted); }
   if (inserted && !busy && (mode === "cart" || mode === "load")) {
     const d = inserted.userData.cart;
     clearInterval(loadTimer); cartNow = d;
@@ -606,7 +638,7 @@ const shade = (hex, k) => "#" + new THREE.Color(hex).multiplyScalar(k).getHexStr
 const black = std("#08080a", 0.7, { clearcoat: 0 });
 const cartMeshes = CARTS.map((d, i) => {
   const { w, h, d: dep } = CART, hw = w / 2, hh = h / 2;
-  const m = rbox(w, h, dep, 2.6, std(d.shell, 0.42, { clearcoat: 0.3, clearcoatRoughness: 0.35 }), [0, 0, 0], null);
+  const m = rbox(w, h, dep, 1.0, std(d.shell, 0.42, { clearcoat: 0.3, clearcoatRoughness: 0.35 }), [0, 0, 0], null);
   // 앞면 위쪽 홈 4줄
   const groove = std(shade(d.shell, 0.9), 0.5);
   for (let k = 0; k < 4; k++) noPick(rbox(w - 10, 0.7, 0.5, 0.2, groove, [0, hh - 2.6 - 1.6 * k, dep / 2], m));
@@ -788,7 +820,7 @@ function drawCart(T) {
   g.fillStyle = T.sub; g.font = `500 22px ${FONT}`;
   g.fillText(d.sub, PAD + nw + 14, 326);
   g.fillStyle = T.dim; g.font = `500 18px ${FONT}`;
-  g.fillText("아무 버튼이나 눌러 상세 보기", PAD, SH - 30);
+  g.fillText("GO 눌러 상세 보기 · BACK 빼기", PAD, SH - 30);
 }
 
 /* ---------- 포인터 ---------- */
@@ -980,7 +1012,7 @@ wrap.querySelectorAll("[data-pc]").forEach((btn) => {
     if (keys) keys.hidden = !(cart && !pick);
     if (hint) {
       hint.textContent = pick ? `${info.no} ${info.name} · 한 번 더 누르거나 위 슬롯으로 끌어 넣어 보세요`
-        : cart ? `${info.no} ${info.name} · A 자세히 보기, B 카트리지 빼기` : base.hint;
+        : cart ? `${info.no} ${info.name} · GO 상세 보기, BACK 카트리지 빼기` : base.hint;
     }
     if (btnInsert) btnInsert.textContent = cart && !pick ? "카트리지 빼기" : "카트리지 꽂기";
     if (btnPower) btnPower.textContent = on ? "전원 끄기" : "전원 켜기";
@@ -1125,8 +1157,8 @@ function updateShadows() {
     shadowU.uBox.value[n].set(hx, hy, r, dark);
     n++;
   };
-  put(body, HW, HH, R, 0.14);
-  cartMeshes.forEach((m) => { if (m !== inserted && m.visible) put(m, CART.w / 2, CART.h / 2, 3, 0.12); });
+  put(body, HW, HH, (R + RB) / 2, 0.14);
+  cartMeshes.forEach((m) => { if (m !== inserted && m.visible) put(m, CART.w / 2, CART.h / 2, 1.2, 0.12); });
   shadowU.uCount.value = n;
 }
 

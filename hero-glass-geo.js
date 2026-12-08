@@ -16,11 +16,12 @@ export function arc(c, r, a0, a1, step = 1.2) {
   return out;
 }
 
-export function fillet(points, r, closed) {
+export function fillet(points, rad, closed) {
   const n = points.length;
   const out = [];
   for (let i = 0; i < n; i++) {
     const p = points[i];
+    const r = Array.isArray(rad) ? rad[i] : rad; // 2026-12-08: 꼭짓점마다 다른 둥글기 허용
     if (!closed && (i === 0 || i === n - 1)) {
       out.push(p);
       continue;
