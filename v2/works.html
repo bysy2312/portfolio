@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>작업 — 이소연 UX/UI 포트폴리오</title>
+  <meta name="description" content="이소연의 UX/UI 작업 : 열나요, Piccha, 베베드피노" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="style.css?v=1217l" />
+  <link rel="stylesheet" href="pages.css?v=1217l" />
+</head>
+<body class="page page--works">
+  <svg class="defs" aria-hidden="true" width="0" height="0">
+    <filter id="wobble">
+      <feTurbulence id="wobble-noise" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+  </svg>
+
+  <div class="app">
+    <!-- ===== 상단 툴바 ===== -->
+    <header class="toolbar">
+      <a class="logo" href="index.html" aria-label="soyeon 홈">
+        <span>s</span><i></i><span>o</span><i></i><span>y</span><i></i><span>e</span><i></i><span>o</span><i></i><span>n</span>
+      </a>
+      <nav class="menu" aria-label="주 메뉴">
+        <a class="keys" href="about.html"><kbd>소</kbd><kbd>개</kbd></a>
+        <a class="keys" href="works.html" aria-current="page"><kbd>작</kbd><kbd>업</kbd></a>
+      </nav>
+      <div class="toolbar__right">
+        <div class="avatars" aria-label="함께 작업 중">
+          <span style="--c: var(--green); --t: var(--ink)">U</span>
+          <span style="--c: var(--coral)">D</span>
+          <span style="--c: var(--blue)">소</span>
+        </div>
+        <a class="share" href="about.html#contact">연락하기</a>
+      </div>
+    </header>
+    <!-- ===== 왼쪽 : 레이어 ===== -->
+    <aside class="layers" aria-label="작업">
+      <p class="panel-title">Layers <span>작업</span></p>
+      <label class="search">
+        <span class="sr-only">검색</span>
+        <input type="search" placeholder="검색" />
+      </label>
+      <ul class="layer-list">
+        <li><a href="work-yeolnayo.html" data-key="yeolnayo" data-name="열나요" data-desc="아이 발열 관리 앱 리디자인" data-type="UX/UI · App" data-role="Personal work" data-year="2026" data-fill="#FF5F5F"><b>#</b>열나요</a></li>
+        <li><a href="work-piccha.html" data-key="piccha" data-name="Piccha" data-desc="가챠 탐색 · 교환 앱" data-type="UX/UI · App" data-role="Personal work" data-year="2026" data-fill="#FF8FC9"><b>#</b>Piccha</a></li>
+        <li><a href="work-bebedepino.html" data-key="bebedepino" data-name="베베드피노" data-desc="아동복 브랜드 웹 리뉴얼" data-type="UX/UI · Web" data-role="Personal work" data-year="2026" data-fill="#638CF5"><b>#</b>베베드피노</a></li>
+      </ul>
+      <p class="layer-empty" hidden>찾는 항목이 없어요.</p>
+      <p class="panel-foot">UX/UI Designer<br />Based in Seoul</p>
+    </aside>
+    <!-- ===== 캔버스 : 작업 ===== -->
+    <main class="canvas canvas--scroll" aria-label="작업">
+      <div class="sheet">
+        <section class="wl">
+          <span class="handle handle--tl" aria-hidden="true"></span><span class="handle handle--tr" aria-hidden="true"></span>
+          <span class="handle handle--bl" aria-hidden="true"></span><span class="handle handle--br" aria-hidden="true"></span>
+          <span class="wl-size" aria-hidden="true"></span>
+          <h1 class="wl-head"><span class="wobble">Works</span> <small>Selected projects, 2025–2026</small></h1>
+          <div class="wl-tabs" role="group" aria-label="분류">
+            <button type="button" class="wl-tab is-on" data-cat="all">All</button>
+            <button type="button" class="wl-tab" data-cat="app">App</button>
+            <button type="button" class="wl-tab" data-cat="web">Web</button>
+            <button type="button" class="wl-tab" data-cat="banner">Banner</button>
+          </div>
+          <div class="wl-body">
+          <ul class="wl-list">
+            <li class="wl-row" data-cat="app" data-key="yeolnayo" style="--c: #FF5F5F; --ct: #fff">
+              <a href="work-yeolnayo.html" data-name="열나요" data-desc="아이 발열 관리 앱 리디자인" data-type="UX/UI · App" data-role="Personal work" data-year="2026" data-fill="#FF5F5F">
+                <span class="wl-thumb"><img src="images/work-thumb-yeolnayo.jpg" alt="열나요 대표 화면" loading="lazy" /></span>
+                <span class="wl-badge">UX/UI · App</span>
+                <span class="wl-title"><b>열나요</b><small>아이 발열 관리 앱 리디자인</small></span>
+                <span class="wl-note">Google Play 리뷰 9,901건을 읽고 문제를 세 가지로 좁힌 발열 기록 앱</span>
+                <span class="wl-year">2026</span>
+                <span class="wl-go" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="wl-row" data-cat="app" data-key="piccha" style="--c: #FF8FC9; --ct: var(--ink)">
+              <a href="work-piccha.html" data-name="Piccha" data-desc="가챠 탐색 · 교환 앱" data-type="UX/UI · App" data-role="Personal work" data-year="2026" data-fill="#FF8FC9">
+                <span class="wl-thumb"><img src="images/work-thumb-piccha.jpg" alt="Piccha 대표 화면" loading="lazy" /></span>
+                <span class="wl-badge">UX/UI · App</span>
+                <span class="wl-title"><b>Piccha</b><small>가챠 탐색 · 교환 앱</small></span>
+                <span class="wl-note">가챠 탐색부터 교환·중고 거래까지 한 흐름으로 묶은 앱</span>
+                <span class="wl-year">2026</span>
+                <span class="wl-go" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="wl-row" data-cat="web" data-key="bebedepino" style="--c: #638CF5; --ct: #fff">
+              <a href="work-bebedepino.html" data-name="베베드피노" data-desc="아동복 브랜드 웹 리뉴얼" data-type="UX/UI · Web" data-role="Personal work" data-year="2026" data-fill="#638CF5">
+                <span class="wl-thumb"><img src="images/work-thumb-bebedepino.jpg" alt="베베드피노 대표 화면" loading="lazy" /></span>
+                <span class="wl-badge">UX/UI · Web</span>
+                <span class="wl-title"><b>베베드피노</b><small>아동복 브랜드 웹 리뉴얼</small></span>
+                <span class="wl-note">브랜드 이야기와 룩북을 쇼핑 흐름 안에 녹인 아동복 웹</span>
+                <span class="wl-year">2026</span>
+                <span class="wl-go" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="wl-row wl-row--banner" data-cat="banner" data-key="soyjoy" style="--c: #FFE58F; --ct: var(--ink)">
+              <a href="work-banner.html#c1" data-name="SOYJOY" data-desc="GFA 배너" data-type="Banner · GFA" data-role="Company work" data-year="2025" data-fill="#FFE58F">
+                <span class="wl-thumb"><img src="images/banners/soyjoy/feed_when_soyjoy_thumb_16x9.webp" alt="SOYJOY 배너" loading="lazy" /></span>
+                <span class="wl-badge">Banner · GFA</span>
+                <span class="wl-title"><b>SOYJOY</b><small>GFA 배너</small></span>
+                <span class="wl-note">캠페인 4개의 GFA 배너</span>
+                <span class="wl-year">2025</span>
+                <span class="wl-go" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="wl-row wl-row--banner" data-cat="banner" data-key="mmsi" style="--c: #6CBB5C; --ct: var(--ink)">
+              <a href="work-banner.html#c2" data-name="mmsi" data-desc="Meta 광고 배너" data-type="Banner · Meta" data-role="Company work" data-year="2025" data-fill="#6CBB5C">
+                <span class="wl-thumb"><img src="images/banners/mmsi/feather_thumb_16x9.webp" alt="mmsi 배너" loading="lazy" /></span>
+                <span class="wl-badge">Banner · Meta</span>
+                <span class="wl-title"><b>mmsi</b><small>Meta 광고 배너</small></span>
+                <span class="wl-note">Meta 광고 배너</span>
+                <span class="wl-year">2025</span>
+                <span class="wl-go" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+          </div>
+          <button type="button" class="wl-top" aria-label="맨 위로"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 15l7-7 7 7" /></svg></button>
+        </section>
+      </div>
+    </main>
+    <!-- ===== 오른쪽 : 속성 ===== -->
+    <aside class="props" aria-label="선택한 요소 정보">
+      <p class="panel-title">Design</p>
+      <section class="prop-group">
+        <p class="prop-label">Selected</p>
+        <p class="prop-name" data-prop="name">열나요</p>
+        <p class="prop-desc" data-prop="desc">아이 발열 관리 앱 리디자인</p>
+      </section>
+      <section class="prop-group prop-grid">
+        <p class="prop-label">Type</p><p data-prop="type">UX/UI · App</p>
+        <p class="prop-label">Role</p><p data-prop="role">Personal work</p>
+        <p class="prop-label">Year</p><p data-prop="year">2026</p>
+      </section>
+      <section class="prop-group">
+        <p class="prop-label">Fill</p>
+        <p class="fill"><span class="fill__chip" data-prop="chip" style="background:#FF5F5F"></span><span data-prop="fill">#FF5F5F</span></p>
+      </section>
+      <section class="prop-group prop-grid prop-me">
+        <p class="prop-label">Name</p><p>LEE SOYEON</p>
+        <p class="prop-label">Role</p><p>UX/UI Designer</p>
+        <p class="prop-label">Mail</p><p><a href="mailto:bysy2312@gmail.com">bysy2312@gmail.com</a></p>
+      </section>
+    </aside>
+    <!-- ===== 하단 상태바 ===== -->
+    <footer class="statusbar">
+      <span>© 2026 Soyeon Lee</span>
+      <span class="statusbar__zoom">Works · 5 projects</span>
+    </footer>
+  </div>
+
+  <div class="you" aria-hidden="true"><span>you</span></div>
+  <script src="gnb.js?v=1217l"></script>
+  <script src="pages.js?v=1217l"></script>
+  <script src="i18n.js?v=1217l"></script>
+</body>
+</html>

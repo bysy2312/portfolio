@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Piccha — 이소연 UX/UI 포트폴리오</title>
+  <meta name="description" content="Piccha · 가챠 탐색 · 교환 앱" />
+  <link rel="preload" as="image" href="images/slides/piccha/01_overview.webp" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="style.css?v=1217l" />
+  <link rel="stylesheet" href="pages.css?v=1217l" />
+  <link rel="stylesheet" href="work.css?v=1217l" />
+</head>
+<body class="page page--work" style="--pc: #FF8FC9">
+  <div class="app">
+    <header class="toolbar">
+      <a class="logo" href="index.html" aria-label="홈">soyeon</a>
+      <nav class="menu" aria-label="주 메뉴">
+        <a class="keys" href="about.html"><kbd>소</kbd><kbd>개</kbd></a>
+        <a class="keys" href="works.html" aria-current="page"><kbd>작</kbd><kbd>업</kbd></a>
+      </nav>
+      <div class="toolbar__right">
+        <div class="avatars" aria-label="함께 작업 중">
+          <span style="--c: var(--green); --t: var(--ink)">U</span>
+          <span style="--c: var(--coral)">D</span>
+          <span style="--c: var(--blue)">소</span>
+        </div>
+        <a class="share" href="about.html#contact">연락하기</a>
+      </div>
+    </header>
+
+    <aside class="layers" aria-label="메뉴"></aside>
+
+    <!-- ===== 왼쪽 : 작업 정보 · 목차 (OKNP 방식 : 칸을 선으로 나누고, 선이 지금 항목을 가리킴) ===== -->
+    <aside class="wk-index" aria-label="Piccha 정보와 목차">
+      <button class="wk-rail" type="button" aria-label="작업 정보 펼치기">
+        <span class="wk-rail__plus" aria-hidden="true"></span>
+        <span class="wk-rail__title">Piccha</span>
+        <span class="wk-rail__no"><b class="wk-now__no">01</b> / 23</span>
+      </button>
+      <div class="wk-panel">
+      <header class="wk-block wk-head">
+        <p class="wk-head__top"><span>Work 02 / 04</span><button class="wk-close" type="button" aria-label="작업 정보 접기" aria-expanded="true"><i></i><i></i></button></p>
+        <h1 class="wk-head__title">Piccha</h1>
+        <p class="wk-head__desc">가챠 탐색 · 교환 앱</p>
+        <p class="wk-head__meta">2026 · UX/UI · App · Personal work</p>
+      </header>
+      <nav class="wk-block wk-row" aria-label="작업">
+        <span class="wk-row__label">Works</span>
+        <ul class="wk-row__list">
+          <li><a href="work-yeolnayo.html">열나요</a></li>
+          <li><a href="work-piccha.html" aria-current="page" class="is-on">Piccha</a></li>
+          <li><a href="work-bebedepino.html">베베드피노</a></li>
+          <li><a href="work-banner.html">Banner</a></li>
+        </ul>
+        <i class="wk-row__line" aria-hidden="true"></i>
+      </nav>
+      <nav class="wk-block wk-row wk-row--toc" aria-label="목차">
+        <span class="wk-row__label">Index</span>
+        <ul class="wk-row__list">
+          <li><a href="#c1" data-chap="1">Overview</a></li>
+          <li><a href="#c2" data-chap="2">Research</a></li>
+          <li><a href="#c3" data-chap="3">Define</a></li>
+          <li><a href="#c4" data-chap="4">Design System</a></li>
+          <li><a href="#c5" data-chap="5">UI Design</a></li>
+        </ul>
+        <i class="wk-row__line" aria-hidden="true"></i>
+      </nav>
+      <footer class="wk-block wk-foot">
+        <p class="wk-now"><b class="wk-now__no">01</b><span>/ 23</span></p>
+        <p class="wk-now__name">Overview</p>
+      </footer>
+      </div>
+    </aside>
+
+    <!-- ===== 본문 : 피그마 장표 그대로, 틈 없이 ===== -->
+    <main class="canvas canvas--scroll wk-canvas" aria-label="Piccha 장표">
+      <section class="wk-sec" id="c1" aria-labelledby="c1-t">
+        <h2 class="sr-only" id="c1-t">Overview 개요</h2>
+        <figure class="wk-slide" id="s01" data-no="01" data-name="Overview" data-chap="1"><img src="images/slides/piccha/01_overview.webp" width="1920" height="1080" alt="Piccha 01 — Overview" fetchpriority="high" /></figure>
+        <figure class="wk-slide" id="s02" data-no="02" data-name="Background" data-chap="1"><img src="images/slides/piccha/02_background.webp" width="1920" height="1080" alt="Piccha 02 — Background" /></figure>
+      </section>
+      <section class="wk-sec" id="c2" aria-labelledby="c2-t">
+        <h2 class="sr-only" id="c2-t">Research 리서치</h2>
+        <figure class="wk-slide" id="s03" data-no="03" data-name="Journey" data-chap="2"><img src="images/slides/piccha/03_journey.webp" width="1920" height="1080" alt="Piccha 03 — Journey" /></figure>
+        <figure class="wk-slide" id="s04" data-no="04" data-name="Survey" data-chap="2"><img src="images/slides/piccha/04_survey.webp" width="1920" height="1080" alt="Piccha 04 — Survey" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s05" data-no="05" data-name="Survey Analysis" data-chap="2"><img src="images/slides/piccha/05_survey_analysis.webp" width="1920" height="1080" alt="Piccha 05 — Survey Analysis" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s06" data-no="06" data-name="User Voice" data-chap="2"><img src="images/slides/piccha/06_user_voice.webp" width="1920" height="1080" alt="Piccha 06 — User Voice" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s07" data-no="07" data-name="User Segmentation" data-chap="2"><img src="images/slides/piccha/07_user_segmentation.webp" width="1920" height="1080" alt="Piccha 07 — User Segmentation" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s08" data-no="08" data-name="3C Analysis" data-chap="2"><img src="images/slides/piccha/08_three_cs.webp" width="1920" height="1080" alt="Piccha 08 — 3C Analysis" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s09" data-no="09" data-name="Journey Integration" data-chap="2"><img src="images/slides/piccha/09_journey_integration.webp" width="1920" height="1080" alt="Piccha 09 — Journey Integration" loading="lazy" /></figure>
+      </section>
+      <section class="wk-sec" id="c3" aria-labelledby="c3-t">
+        <h2 class="sr-only" id="c3-t">Define 정의</h2>
+        <figure class="wk-slide" id="s10" data-no="10" data-name="Vision" data-chap="3"><img src="images/slides/piccha/10_vision.webp" width="1920" height="1080" alt="Piccha 10 — Vision" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s11" data-no="11" data-name="Information Architecture" data-chap="3"><img src="images/slides/piccha/11_information_architecture.webp" width="1920" height="1080" alt="Piccha 11 — Information Architecture" loading="lazy" /></figure>
+      </section>
+      <section class="wk-sec" id="c4" aria-labelledby="c4-t">
+        <h2 class="sr-only" id="c4-t">Design System 디자인 시스템</h2>
+        <figure class="wk-slide" id="s12" data-no="12" data-name="Design System" data-chap="4"><img src="images/slides/piccha/12_design_system.webp" width="1920" height="1080" alt="Piccha 12 — Design System" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s13" data-no="13" data-name="Components" data-chap="4"><img src="images/slides/piccha/13_components.webp" width="1920" height="1080" alt="Piccha 13 — Components" loading="lazy" /></figure>
+      </section>
+      <section class="wk-sec" id="c5" aria-labelledby="c5-t">
+        <h2 class="sr-only" id="c5-t">UI Design 화면 설계</h2>
+        <figure class="wk-slide" id="s14" data-no="14" data-name="App Intro" data-chap="5"><img src="images/slides/piccha/14_app_intro.webp" width="1920" height="1080" alt="Piccha 14 — App Intro" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s15" data-no="15" data-name="Splash Onboarding" data-chap="5"><img src="images/slides/piccha/15_splash_onboarding.webp" width="1920" height="1080" alt="Piccha 15 — Splash Onboarding" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s16" data-no="16" data-name="Home" data-chap="5"><img src="images/slides/piccha/16_home.webp" width="1920" height="1080" alt="Piccha 16 — Home" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s17" data-no="17" data-name="Home Report" data-chap="5"><img src="images/slides/piccha/17_home_report.webp" width="1920" height="1080" alt="Piccha 17 — Home Report" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s18" data-no="18" data-name="Store Detail" data-chap="5"><img src="images/slides/piccha/18_store_detail.webp" width="1920" height="1080" alt="Piccha 18 — Store Detail" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s19" data-no="19" data-name="Trade Exchange" data-chap="5"><img src="images/slides/piccha/19_trade_exchange.webp" width="1920" height="1080" alt="Piccha 19 — Trade Exchange" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s20" data-no="20" data-name="Trade Used" data-chap="5"><img src="images/slides/piccha/20_trade_used.webp" width="1920" height="1080" alt="Piccha 20 — Trade Used" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s21" data-no="21" data-name="Trade Used Detail" data-chap="5"><img src="images/slides/piccha/21_trade_used_detail.webp" width="1920" height="1080" alt="Piccha 21 — Trade Used Detail" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s22" data-no="22" data-name="Kuji Gacha Purchase" data-chap="5"><img src="images/slides/piccha/22_kuji_gacha_purchase.webp" width="1920" height="1080" alt="Piccha 22 — Kuji Gacha Purchase" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s23" data-no="23" data-name="Kuji Gacha Detail" data-chap="5"><img src="images/slides/piccha/23_kuji_gacha_detail.webp" width="1920" height="1080" alt="Piccha 23 — Kuji Gacha Detail" loading="lazy" /></figure>
+      </section>
+      <a class="wk-next" href="work-bebedepino.html">
+        <span class="wk-next__label">Next work</span>
+        <span class="wk-next__name">베베드피노</span>
+        <span class="wk-next__desc">아동복 브랜드 웹 리뉴얼</span>
+        <i class="wk-next__line" aria-hidden="true"></i>
+      </a>
+    </main>
+
+    <footer class="statusbar">
+      <span>© 2026 Soyeon Lee</span>
+      <span class="statusbar__zoom"><span class="wk-status">01 / 23 — Overview</span></span>
+    </footer>
+  </div>
+
+  <script src="gnb.js?v=1217l"></script>
+  <script src="pages.js?v=1217l"></script>
+  <script src="work.js?v=1217l"></script>
+  <script src="i18n.js?v=1217l"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>열나요 — 이소연 UX/UI 포트폴리오</title>
+  <meta name="description" content="열나요 · 아이 발열 관리 앱 리디자인" />
+  <link rel="preload" as="image" href="images/slides/yeolnayo/01_cover.webp" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <link rel="stylesheet" href="style.css?v=1217l" />
+  <link rel="stylesheet" href="pages.css?v=1217l" />
+  <link rel="stylesheet" href="work.css?v=1217l" />
+</head>
+<body class="page page--work" style="--pc: #FF5F5F">
+  <div class="app">
+    <header class="toolbar">
+      <a class="logo" href="index.html" aria-label="홈">soyeon</a>
+      <nav class="menu" aria-label="주 메뉴">
+        <a class="keys" href="about.html"><kbd>소</kbd><kbd>개</kbd></a>
+        <a class="keys" href="works.html" aria-current="page"><kbd>작</kbd><kbd>업</kbd></a>
+      </nav>
+      <div class="toolbar__right">
+        <div class="avatars" aria-label="함께 작업 중">
+          <span style="--c: var(--green); --t: var(--ink)">U</span>
+          <span style="--c: var(--coral)">D</span>
+          <span style="--c: var(--blue)">소</span>
+        </div>
+        <a class="share" href="about.html#contact">연락하기</a>
+      </div>
+    </header>
+
+    <aside class="layers" aria-label="메뉴"></aside>
+
+    <!-- ===== 왼쪽 : 작업 정보 · 목차 (OKNP 방식 : 칸을 선으로 나누고, 선이 지금 항목을 가리킴) ===== -->
+    <aside class="wk-index" aria-label="열나요 정보와 목차">
+      <button class="wk-rail" type="button" aria-label="작업 정보 펼치기">
+        <span class="wk-rail__plus" aria-hidden="true"></span>
+        <span class="wk-rail__title">열나요</span>
+        <span class="wk-rail__no"><b class="wk-now__no">01</b> / 28</span>
+      </button>
+      <div class="wk-panel">
+      <header class="wk-block wk-head">
+        <p class="wk-head__top"><span>Work 01 / 04</span><button class="wk-close" type="button" aria-label="작업 정보 접기" aria-expanded="true"><i></i><i></i></button></p>
+        <h1 class="wk-head__title">열나요</h1>
+        <p class="wk-head__desc">아이 발열 관리 앱 리디자인</p>
+        <p class="wk-head__meta">2026 · UX/UI · App · Personal work</p>
+      </header>
+      <nav class="wk-block wk-row" aria-label="작업">
+        <span class="wk-row__label">Works</span>
+        <ul class="wk-row__list">
+          <li><a href="work-yeolnayo.html" aria-current="page" class="is-on">열나요</a></li>
+          <li><a href="work-piccha.html">Piccha</a></li>
+          <li><a href="work-bebedepino.html">베베드피노</a></li>
+          <li><a href="work-banner.html">Banner</a></li>
+        </ul>
+        <i class="wk-row__line" aria-hidden="true"></i>
+      </nav>
+      <nav class="wk-block wk-row wk-row--toc" aria-label="목차">
+        <span class="wk-row__label">Index</span>
+        <ul class="wk-row__list">
+          <li><a href="#c1" data-chap="1">Overview</a></li>
+          <li><a href="#c2" data-chap="2">Research</a></li>
+          <li><a href="#c3" data-chap="3">Define</a></li>
+          <li><a href="#c4" data-chap="4">Design System</a></li>
+          <li><a href="#c5" data-chap="5">UI Design</a></li>
+          <li><a href="#c6" data-chap="6">Wrap-up</a></li>
+        </ul>
+        <i class="wk-row__line" aria-hidden="true"></i>
+      </nav>
+      <footer class="wk-block wk-foot">
+        <p class="wk-now"><b class="wk-now__no">01</b><span>/ 28</span></p>
+        <p class="wk-now__name">Cover</p>
+      </footer>
+      </div>
+    </aside>
+
+    <!-- ===== 본문 : 피그마 장표 그대로, 틈 없이 ===== -->
+    <main class="canvas canvas--scroll wk-canvas" aria-label="열나요 장표">
+      <section class="wk-sec" id="c1" aria-labelledby="c1-t">
+        <h2 class="sr-only" id="c1-t">Overview 개요</h2>
+        <figure class="wk-slide" id="s01" data-no="01" data-name="Cover" data-chap="1"><img src="images/slides/yeolnayo/01_cover.webp" width="1920" height="1080" alt="열나요 01 — Cover" fetchpriority="high" /></figure>
+        <figure class="wk-slide" id="s02" data-no="02" data-name="Process" data-chap="1"><img src="images/slides/yeolnayo/02_process.webp" width="1920" height="1080" alt="열나요 02 — Process" /></figure>
+        <figure class="wk-slide" id="s03" data-no="03" data-name="Key Insight" data-chap="1"><img src="images/slides/yeolnayo/03_key_insight.webp" width="1920" height="1080" alt="열나요 03 — Key Insight" /></figure>
+      </section>
+      <section class="wk-sec" id="c2" aria-labelledby="c2-t">
+        <h2 class="sr-only" id="c2-t">Research 리서치</h2>
+        <figure class="wk-slide" id="s04" data-no="04" data-name="Desk Research" data-chap="2"><img src="images/slides/yeolnayo/04_desk_research.webp" width="1920" height="1080" alt="열나요 04 — Desk Research" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s05" data-no="05" data-name="AS-IS" data-chap="2"><img src="images/slides/yeolnayo/05_as_is.webp" width="1920" height="1080" alt="열나요 05 — AS-IS" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s06" data-no="06" data-name="User Research" data-chap="2"><img src="images/slides/yeolnayo/06_user_research.webp" width="1920" height="1080" alt="열나요 06 — User Research" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s07" data-no="07" data-name="Persona Journey" data-chap="2"><img src="images/slides/yeolnayo/07_persona_journey.webp" width="1920" height="1080" alt="열나요 07 — Persona Journey" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s08" data-no="08" data-name="Evidence Wall" data-chap="2"><img src="images/slides/yeolnayo/08_evidence_wall.webp" width="1920" height="1080" alt="열나요 08 — Evidence Wall" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s09" data-no="09" data-name="Research Insight" data-chap="2"><img src="images/slides/yeolnayo/09_research_insight.webp" width="1920" height="1080" alt="열나요 09 — Research Insight" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s10" data-no="10" data-name="Pain Points" data-chap="2"><img src="images/slides/yeolnayo/10_pain_points.webp" width="1920" height="1080" alt="열나요 10 — Pain Points" loading="lazy" /></figure>
+      </section>
+      <section class="wk-sec" id="c3" aria-labelledby="c3-t">
+        <h2 class="sr-only" id="c3-t">Define 정의</h2>
+        <figure class="wk-slide" id="s11" data-no="11" data-name="Ideation" data-chap="3"><img src="images/slides/yeolnayo/11_ideation.webp" width="1920" height="1080" alt="열나요 11 — Ideation" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s12" data-no="12" data-name="User Flow" data-chap="3"><img src="images/slides/yeolnayo/12_user_flow.webp" width="1920" height="1080" alt="열나요 12 — User Flow" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s13" data-no="13" data-name="Design Direction" data-chap="3"><img src="images/slides/yeolnayo/13_design_direction.webp" width="1920" height="1080" alt="열나요 13 — Design Direction" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s14" data-no="14" data-name="AI Collaboration" data-chap="3"><img src="images/slides/yeolnayo/14_ai_collaboration.webp" width="1920" height="1080" alt="열나요 14 — AI Collaboration" loading="lazy" /></figure>
+      </section>
+      <section class="wk-sec" id="c4" aria-labelledby="c4-t">
+        <h2 class="sr-only" id="c4-t">Design System 디자인 시스템</h2>
+        <figure class="wk-slide" id="s15" data-no="15" data-name="Design System Cover" data-chap="4"><img src="images/slides/yeolnayo/15_design_system_cover.webp" width="1920" height="1080" alt="열나요 15 — Design System Cover" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s16" data-no="16" data-name="Color Typography" data-chap="4"><img src="images/slides/yeolnayo/16_color_typography.webp" width="1920" height="1080" alt="열나요 16 — Color Typography" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s17" data-no="17" data-name="Components" data-chap="4"><img src="images/slides/yeolnayo/17_components.webp" width="1920" height="1080" alt="열나요 17 — Components" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s18" data-no="18" data-name="Inclusive Design" data-chap="4"><img src="images/slides/yeolnayo/18_inclusive_design.webp" width="1920" height="1080" alt="열나요 18 — Inclusive Design" loading="lazy" /></figure>
+      </section>
+      <section class="wk-sec" id="c5" aria-labelledby="c5-t">
+        <h2 class="sr-only" id="c5-t">UI Design 화면 설계</h2>
+        <figure class="wk-slide" id="s19" data-no="19" data-name="Wireframe Button" data-chap="5"><img src="images/slides/yeolnayo/19_wireframe_button.webp" width="1920" height="1080" alt="열나요 19 — Wireframe Button" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s20" data-no="20" data-name="Wireframe Chart" data-chap="5"><img src="images/slides/yeolnayo/20_wireframe_chart.webp" width="1920" height="1080" alt="열나요 20 — Wireframe Chart" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s21" data-no="21" data-name="Onboarding" data-chap="5"><img src="images/slides/yeolnayo/21_onboarding.webp" width="1920" height="1080" alt="열나요 21 — Onboarding" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s22" data-no="22" data-name="Temperature" data-chap="5"><img src="images/slides/yeolnayo/22_temperature.webp" width="1920" height="1080" alt="열나요 22 — Temperature" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s23" data-no="23" data-name="Medication" data-chap="5"><img src="images/slides/yeolnayo/23_medication.webp" width="1920" height="1080" alt="열나요 23 — Medication" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s24" data-no="24" data-name="Timeline Report" data-chap="5"><img src="images/slides/yeolnayo/24_timeline_report.webp" width="1920" height="1080" alt="열나요 24 — Timeline Report" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s25" data-no="25" data-name="Emergency Care" data-chap="5"><img src="images/slides/yeolnayo/25_emergency_care.webp" width="1920" height="1080" alt="열나요 25 — Emergency Care" loading="lazy" /></figure>
+      </section>
+      <section class="wk-sec" id="c6" aria-labelledby="c6-t">
+        <h2 class="sr-only" id="c6-t">Wrap-up 검증 · 회고</h2>
+        <figure class="wk-slide" id="s26" data-no="26" data-name="UT Timeline" data-chap="6"><img src="images/slides/yeolnayo/26_ut_timeline.webp" width="1920" height="1080" alt="열나요 26 — UT Timeline" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s27" data-no="27" data-name="Closing" data-chap="6"><img src="images/slides/yeolnayo/27_closing.webp" width="1920" height="1080" alt="열나요 27 — Closing" loading="lazy" /></figure>
+        <figure class="wk-slide" id="s28" data-no="28" data-name="Retrospective" data-chap="6"><img src="images/slides/yeolnayo/28_retrospective.webp" width="1920" height="1080" alt="열나요 28 — Retrospective" loading="lazy" /></figure>
+      </section>
+      <a class="wk-next" href="work-piccha.html">
+        <span class="wk-next__label">Next work</span>
+        <span class="wk-next__name">Piccha</span>
+        <span class="wk-next__desc">가챠 탐색 · 교환 앱</span>
+        <i class="wk-next__line" aria-hidden="true"></i>
+      </a>
+    </main>
+
+    <footer class="statusbar">
+      <span>© 2026 Soyeon Lee</span>
+      <span class="statusbar__zoom"><span class="wk-status">01 / 28 — Cover</span></span>
+    </footer>
+  </div>
+
+  <script src="gnb.js?v=1217l"></script>
+  <script src="pages.js?v=1217l"></script>
+  <script src="work.js?v=1217l"></script>
+  <script src="i18n.js?v=1217l"></script>
+</body>
+</html>
