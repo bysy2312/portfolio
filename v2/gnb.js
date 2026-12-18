@@ -1,17 +1,11 @@
-/* =========================================================
-   사이트 공통 : 로고 + 왼쪽 GNB (12-15 밤 round 4)
-   로고  — g-g-s 방식 : 홈에선 킥 문장이 다 보이고, 호버하거나 다른 페이지에선 머리글자만 선으로 이어짐
-   GNB   — meaningof /story 방식 : 큰 메뉴 단어 세로로, 지금 페이지 옆에 선, 맨 아래 Contact
-           평소엔 얇은 레일로 숨어 있다가 마우스를 올리면 패널이 나옴 (artono 의 + 레일)
-   ========================================================= */
+/* Shared: logo + GNB */
 (() => {
   const file = location.pathname.split("/").pop() || "index.html";
   const isHome = file === "index.html";
   const isWork = file.startsWith("work-");
   const here = isWork ? "works.html" : file;
 
-  /* ---------- 로고 ---------- */
-  const KICK = ["Look,", "See,", "Yes."]; // 홈 : Look, See, Yes.  →  호버·다른 페이지 : L—S—Y (이소연 이니셜)
+  const KICK = ["Look,", "See,", "Yes."]; // "Look, See, Yes." on home, initials elsewhere
   const logo = document.querySelector(".logo");
   if (logo) {
     const last = KICK.length - 1;
@@ -24,13 +18,12 @@
     const measure = () => logo.querySelectorAll(".lg-m").forEach((m) => {
       m.style.setProperty("--w", `${m.firstElementChild.scrollWidth}px`);
     });
-    // 홈 : 접혀도 호버 영역은 그대로 (접힘↔펼침 깜빡임 방지)
+    // Lock width on home to avoid hover flicker
     const lock = () => { if (isHome) { logo.style.minWidth = ""; logo.style.minWidth = `${logo.scrollWidth}px`; } };
     measure(); lock();
     document.fonts?.ready.then(() => { measure(); lock(); logo.classList.add("is-ready"); });
   }
 
-  /* ---------- GNB ---------- */
   const aside = document.querySelector(".layers");
   if (!aside) return;
   const ITEMS = [
@@ -60,12 +53,14 @@
       <span class="gnb__label">${railText}</span>
     </button>
     <div class="gnb__panel">
+      <button class="gnb__close" type="button" aria-label="메뉴 닫기"></button>
       <nav class="gnb__nav" aria-label="사이트 메뉴">
         ${ITEMS.map(([h, en, ko]) => item(h, en, ko) + (h === "works.html" ? sub : "")).join("")}
       </nav>
       <div class="gnb__bottom">
         <p class="gnb__meta"><a href="tel:+821051175170">010-5117-5170</a><a href="mailto:bysy2312@gmail.com">bysy2312@gmail.com</a></p>
         <p class="gnb__lang"><button type="button" class="gnb__lang-btn" data-lang-toggle aria-label="Language: 한국어 — switch to English">KO</button></p>
+        <p class="gnb__big" aria-hidden="true">Look, See, Yes.</p>
       </div>
     </div>`;
   aside.classList.add("gnb");
@@ -73,8 +68,21 @@
 
   const rail = aside.querySelector(".gnb__rail");
   const set = (open) => { aside.classList.toggle("is-open", open); rail.setAttribute("aria-expanded", String(open)); };
-  // round 13 : 열려 보이는 상태(호버·클릭 모두)에서 × 를 누르면 접힘. 마우스가 나갔다 들어오면 다시 호버로 열림
+  // Close button collapses even while hovered; re-opens on next hover
   const shown = () => aside.classList.contains("is-open") || aside.matches(":hover") || aside.matches(":focus-within");
+  // Mobile: rail toggles a full-screen menu (no hover)
+  const mobile = window.matchMedia("(max-width: 820px)");
+  const mSet = (open) => { set(open); document.body.classList.toggle("is-m-menu", open); };
+  aside.querySelector(".gnb__close").addEventListener("click", (e) => { e.stopPropagation(); mSet(false); rail.focus(); });
+  aside.querySelectorAll(".gnb__panel a").forEach((a) => a.addEventListener("click", () => { if (mobile.matches) mSet(false); }));
+  mobile.addEventListener("change", () => mSet(false));
+  const onScroll = () => document.body.classList.toggle("is-m-scrolled", mobile.matches && scrollY > 10);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  rail.addEventListener("click", (e) => {
+    if (!mobile.matches) return;
+    e.stopImmediatePropagation(); mSet(!aside.classList.contains("is-open"));
+    if (aside.classList.contains("is-open")) aside.querySelector(".gnb__close").focus();
+  });
   rail.addEventListener("click", () => {
     if (shown() && !aside.classList.contains("is-shut")) {
       set(false); aside.classList.add("is-shut"); rail.blur();
@@ -83,11 +91,11 @@
     }
   });
   aside.addEventListener("mouseleave", () => aside.classList.remove("is-shut"));
-  document.addEventListener("pointerdown", (e) => { if (!aside.contains(e.target)) set(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+  document.addEventListener("pointerdown", (e) => { if (!aside.contains(e.target)) mSet(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") mSet(false); });
 })();
 
-/* round 9 : 스크롤하는 동안만 스크롤바 보이기 */
+/* Show scrollbars only while scrolling */
 (() => {
   const timers = new WeakMap();
   document.addEventListener("scroll", (e) => {

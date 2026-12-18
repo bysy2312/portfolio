@@ -1,4 +1,4 @@
-/* 작업 상세 (round 5) : 지금 보는 챕터를 선이 가리킴 · 장표 번호 · ←→ 한 장씩 */
+/* Work detail: index connector, slide counter, arrow-key paging */
 (() => {
   const canvas = document.querySelector(".wk-canvas");
   if (!canvas) return;
@@ -11,7 +11,7 @@
   const total = String(slides.length).padStart(2, "0");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // OKNP : 대분류(라벨) 끝 → 소분류 항목 앞까지 선. 호버하면 그 항목으로 따라가고, 떠나면 지금 항목으로 돌아옴
+  // Connector follows hover, returns to current item
   const drawLine = (row, target) => {
     const line = row.querySelector(".wk-row__line");
     const to = target || row.querySelector(".wk-row__list a.is-on");
@@ -70,7 +70,7 @@
     history.replaceState(null, "", a.getAttribute("href"));
   }));
 
-  // ← → 한 장씩 (빠르게 눌러도 누른 만큼)
+  // Arrow keys step slides
   let want = null, wantT = 0;
   addEventListener("keydown", (e) => {
     if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -81,14 +81,14 @@
     go(slides[k]);
   });
 
-  // × : 왼쪽 칸 접기 / + : 다시 펼치기 (상태 기억)
+  // Collapse / expand info column (persisted)
   const closeBtn = document.querySelector(".wk-close");
   const rail = document.querySelector(".wk-rail");
   const idx = document.querySelector(".wk-index");
   idx.addEventListener("mouseleave", () => idx.classList.remove("no-peek"));
   const fold = (on) => {
     document.body.classList.toggle("is-folded", on);
-    // 방금 × 를 눌렀으면 마우스가 칸 위에 있어도 일단 접힌 모습을 보여 줌 (마우스가 나갔다 오면 다시 호버로 펼쳐짐)
+    // Stay collapsed right after close until pointer leaves
     if (on) { idx.classList.add("no-peek"); closeBtn.blur(); }
     closeBtn.setAttribute("aria-label", on ? "작업 정보 고정해서 펼치기" : "작업 정보 접기");
     closeBtn.setAttribute("aria-expanded", String(!on));
@@ -106,7 +106,7 @@
   } catch (_) {}
 })();
 
-/* round 13 : Banner 목록 — 시리즈 줄을 누르면 팝업으로 크게 (← → 로 같은 시리즈 배너 넘기기, Esc 닫기) */
+/* Banner lightbox */
 (() => {
   const heads = [...document.querySelectorAll(".bn-row__head")];
   if (!heads.length) return;

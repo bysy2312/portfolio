@@ -6,10 +6,16 @@
   <title>Piccha — 이소연 UX/UI 포트폴리오</title>
   <meta name="description" content="Piccha · 가챠 탐색 · 교환 앱" />
   <link rel="preload" as="image" href="images/slides/piccha/01_overview.webp" />
+  <link rel="icon" href="favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="theme-color" content="#FFE58F" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
-  <link rel="stylesheet" href="style.css?v=1217l" />
-  <link rel="stylesheet" href="pages.css?v=1217l" />
-  <link rel="stylesheet" href="work.css?v=1217l" />
+  <link rel="stylesheet" href="style.css?v=1218d" />
+  <link rel="stylesheet" href="pages.css?v=1218d" />
+  <link rel="stylesheet" href="work.css?v=1218d" />
+  <link rel="stylesheet" href="mobile.css?v=1218d" />
 </head>
 <body class="page page--work" style="--pc: #FF8FC9">
   <div class="app">
@@ -31,7 +37,7 @@
 
     <aside class="layers" aria-label="메뉴"></aside>
 
-    <!-- ===== 왼쪽 : 작업 정보 · 목차 (OKNP 방식 : 칸을 선으로 나누고, 선이 지금 항목을 가리킴) ===== -->
+    <!-- Info column + index -->
     <aside class="wk-index" aria-label="Piccha 정보와 목차">
       <button class="wk-rail" type="button" aria-label="작업 정보 펼치기">
         <span class="wk-rail__plus" aria-hidden="true"></span>
@@ -73,7 +79,7 @@
       </div>
     </aside>
 
-    <!-- ===== 본문 : 피그마 장표 그대로, 틈 없이 ===== -->
+    <!-- Slides -->
     <main class="canvas canvas--scroll wk-canvas" aria-label="Piccha 장표">
       <section class="wk-sec" id="c1" aria-labelledby="c1-t">
         <h2 class="sr-only" id="c1-t">Overview 개요</h2>
@@ -127,9 +133,9 @@
     </footer>
   </div>
 
-  <script src="gnb.js?v=1217l"></script>
-  <script src="pages.js?v=1217l"></script>
-  <script src="work.js?v=1217l"></script>
-  <script src="i18n.js?v=1217l"></script>
+  <script src="gnb.js?v=1218d"></script>
+  <script src="pages.js?v=1218d"></script>
+  <script src="work.js?v=1218d"></script>
+  <script src="i18n.js?v=1218d"></script>
 </body>
 </html>

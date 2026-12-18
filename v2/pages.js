@@ -1,26 +1,24 @@
-/* =========================================================
-   서브 페이지 동작 (소개 · 작업 · 카탈로그 · 연락하기)
-   ========================================================= */
+/* Sub page interactions */
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-/* 손그림 떨림 */
+/* Wobble */
 const noise = $("#wobble-noise");
 if (noise && !reduceMotion) {
   let seed = 1;
   setInterval(() => { seed = (seed % 6) + 1; noise.setAttribute("seed", seed); }, 150);
 }
 
-/* 들어올 때 로고 벌어졌다 모이기 */
+/* Logo intro */
 const logo = $(".logo");
 if (logo && !reduceMotion) {
   logo.classList.add("is-spread");
   setTimeout(() => logo.classList.remove("is-spread"), 900);
 }
 
-/* "you" 이름표 */
+/* "you" label */
 const you = $(".you");
 const canvas = $(".canvas");
 if (you && canvas && matchMedia("(pointer: fine)").matches) {
@@ -31,7 +29,7 @@ if (you && canvas && matchMedia("(pointer: fine)").matches) {
   canvas.addEventListener("pointerleave", () => { you.style.opacity = 0; });
 }
 
-/* 속성 패널 */
+/* Props panel */
 const props = $(".props");
 const field = (k) => props && $(`[data-prop="${k}"]`, props);
 const initial = {};
@@ -46,14 +44,14 @@ function showProps(d) {
     props.classList.remove("is-swap");
   }, 110);
 }
-// data-name 이 있는 요소에 올리면 속성 패널이 바뀜
+// Elements with data-name update the panel
 $$("[data-name]").forEach((el) => {
   const on = () => showProps(el.dataset);
   el.addEventListener("mouseenter", on);
   el.addEventListener("focus", on);
 });
 
-/* ---------- 작업 : 분류 탭 + 레이어에 올리면 해당 행 강조 ---------- */
+/* Works: filter tabs + row highlight */
 const wl = $(".wl-list");
 if (wl) {
   $$(".wl-tab").forEach((t) => t.addEventListener("click", () => {
@@ -68,7 +66,7 @@ if (wl) {
   });
 }
 
-/* 레이어 검색 */
+/* Layer search */
 const search = $(".search input");
 if (search) {
   const empty = $(".layer-empty");
@@ -86,7 +84,7 @@ if (search) {
   });
 }
 
-/* ---------- 카탈로그 ---------- */
+/* Catalog */
 const list = $(".cat-list");
 if (list) {
   const split = (s) => s.trim().split(/\s+/);
@@ -116,7 +114,7 @@ if (list) {
       feather_1080x1080 feather_1080x1920 review_1080x1080 review_1080x1920`) },
   ];
   const LIST = PROJECTS.filter((p) => p.cat === "uxui");
-  const src = (p, f) => `images/slides/${p.id}/${f}.webp`; // 피그마 최종 장표와 같은 이미지
+  const src = (p, f) => `images/slides/${p.id}/${f}.webp`;
 
   list.innerHTML = LIST.map((p, i) => `
     <button type="button" class="cat-row" role="listitem" data-i="${i}" data-proj="${p.id}" style="--c:${p.c}">
@@ -149,7 +147,7 @@ if (list) {
   $(".cat-preview").addEventListener("click", () => { const r = $(".cat-row.is-active"); if (r) openBox(+r.dataset.i, 0); });
   $(".cat-preview").style.cursor = "pointer";
 
-  // 레이어 = 프로젝트 고르기
+  // Layer = project picker
   $$(".layer-list a[data-filter]").forEach((a) => a.addEventListener("click", (e) => {
     e.preventDefault();
     $$(".layer-list a[data-filter]").forEach((x) => x.classList.toggle("is-on", x === a));
@@ -158,7 +156,7 @@ if (list) {
     if (first) preview(+first.dataset.i);
   }));
 
-  // 크게 보기 : 작업 안에서 한 장씩 넘기기
+  // Lightbox paging
   const box = $(".lightbox");
   let cur = { i: 0, k: 0 };
   function draw() {
@@ -177,14 +175,14 @@ if (list) {
   preview(0);
 }
 
-/* 작업 : 고정 프레임 안 목록 스크롤 → 맨 위로 버튼 */
+/* Works: back-to-top inside the frame */
 const wlBody = $(".wl-body"), wlTop = $(".wl-top");
 if (wlBody && wlTop) {
   const sync = () => wlTop.classList.toggle("is-on", wlBody.scrollTop > 120);
   wlBody.addEventListener("scroll", sync, { passive: true }); sync();
   wlTop.addEventListener("click", () => wlBody.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }));
 }
-/* 작업 : 프레임 크기 표시 (Figma W × H) */
+/* Works: frame size label */
 const wlFrame = $(".page--works .wl"), wlSize = $(".wl-size");
 if (wlFrame && wlSize && "ResizeObserver" in window) {
   new ResizeObserver(([e]) => { const b = e.borderBoxSize?.[0]; const w = Math.round(b ? b.inlineSize : wlFrame.offsetWidth), h = Math.round(b ? b.blockSize : wlFrame.offsetHeight); wlSize.textContent = `${w} × ${h}`; }).observe(wlFrame);

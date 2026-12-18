@@ -1,0 +1,112 @@
+/* Mobile (<=820): fixed left rail, top bar, full-screen menu */
+@media (max-width: 820px) {
+  :root { --m-rail: 30px; --m-bar: 60px; --m-pad: 15px; }
+
+  /* Let the document scroll (not body) so mobile URL bar and scroll events behave */
+  html, body { height: auto; overflow-x: clip; overflow-y: visible; }
+  .app { padding-left: var(--m-rail); min-height: 100vh; }
+
+  /* Top bar */
+  .toolbar {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    height: var(--m-bar); padding: 0 var(--m-pad) 0 10px;
+    background: #fff; border-bottom: 1px solid var(--ink);
+    transition: height .25s ease;
+  }
+  .toolbar .logo { min-width: 0 !important; width: auto; font-size: 24px; transition: font-size .25s ease; }
+  .toolbar .menu, .toolbar .avatars { display: none; }
+  .toolbar__right { margin: 0; }
+  .share { padding: 8px 14px; font-size: 13px; }
+  /* Compact bar after scroll */
+  .is-m-scrolled .toolbar { height: 48px; }
+  .is-m-scrolled .toolbar .logo { font-size: 19px; }
+
+  /* Rail + menu overlay */
+  .gnb {
+    position: fixed !important; inset: 0 auto 0 0; z-index: 40;
+    width: var(--m-rail); height: 100%; padding: 0; border: 0;
+    background: var(--green); overflow: visible;
+  }
+  .gnb__rail {
+    display: flex !important; align-items: center; justify-content: center;
+    width: 100%; height: 100%; padding: 0; border: 0; background: none;
+  }
+  .gnb__rail .gnb__label { display: none; }
+  .gnb__plus { width: 16px; height: 16px; rotate: 0deg !important; }
+  .gnb__plus::before, .gnb__plus::after { height: 2px; margin-top: -1px; }
+
+  .gnb__panel,
+  .gnb:hover .gnb__panel, .gnb:focus-within .gnb__panel {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    padding: 12px var(--m-pad) 0; z-index: 3;
+    background: var(--green); border: 0;
+    overflow-x: hidden; overflow-y: auto;
+    clip-path: none; visibility: hidden; opacity: 0;
+    transition: opacity .25s ease, visibility 0s .25s;
+  }
+  .gnb.is-open .gnb__panel { visibility: visible; opacity: 1; transition: opacity .25s ease, visibility 0s; }
+  body.is-m-menu { overflow: hidden; }
+
+  .gnb__close {
+    position: absolute; top: 12px; right: var(--m-pad); z-index: 2;
+    display: grid; place-items: center; width: 40px; height: 40px;
+    border: 0; background: none; cursor: pointer;
+  }
+  .gnb__close::before, .gnb__close::after {
+    content: ""; position: absolute; width: 30px; height: 2px; background: var(--ink); rotate: 45deg;
+  }
+  .gnb__close::after { rotate: -45deg; }
+
+  .gnb__nav { margin: 0; padding: 0; }
+  .gnb__item, .gnb:hover .gnb__item, .gnb:focus-within .gnb__item {
+    min-height: 41px; padding: 0; opacity: 1; transition: none;
+  }
+  .gnb__en { font: 900 31px/41px var(--font); letter-spacing: -.03em; }
+  .gnb__line { display: none; }
+  .gnb__item[aria-current="page"] .gnb__en { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+  .gnb__sub { padding: 0 0 4px 22px; }
+  .gnb__sub a { min-height: 30px; font: 800 23px/30px var(--font); letter-spacing: -.02em; }
+  .gnb__sub a[aria-current="page"] span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  .gnb__bottom { display: flex; flex-direction: column; flex: 1; padding: 22px 0 0; }
+  .gnb__meta { margin: 0; padding: 0; gap: 4px; font: 700 15px/1.4 var(--font); }
+  .gnb__lang { margin: 14px 0 0; }
+  .gnb__big {
+    display: block;
+    margin: auto calc(var(--m-pad) * -1) 0; padding: 24px var(--m-pad) 14px;
+    font: 900 12.4vw/.9 var(--font); letter-spacing: -.05em; color: var(--ink);
+    white-space: nowrap;
+  }
+
+  /* Content spacing */
+  .statusbar { padding: 12px var(--m-pad); }
+
+  /* Home: boards stacked full width, no rotation */
+  .canvas:not(.canvas--scroll) {
+    gap: 24px; padding: 24px var(--m-pad) 40px;
+  }
+  .canvas .board, .canvas .sticky {
+    width: 100%; align-self: stretch !important;
+    rotate: 0deg !important; transform: none !important; --r: 0deg !important;
+  }
+  .canvas .board__label { rotate: 0deg; }
+  .canvas .pin { align-self: flex-start !important; }
+  /* Critters collected in one row at the end */
+  .canvas .stickers {
+    position: static; order: 99; pointer-events: auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px;
+    padding-top: 4px;
+  }
+  .canvas .critter {
+    position: relative !important; left: auto !important; top: auto !important; translate: none !important;
+    width: auto !important; height: 40px !important;
+  }
+
+  /* Sub pages */
+  .canvas--scroll .sheet { padding-left: var(--m-pad); padding-right: var(--m-pad); }
+  .card, .sticky-note { rotate: 0deg !important; }
+  .wk-block { padding: 16px var(--m-pad); }
+  .wk-canvas { padding: 0 var(--m-pad); }
+}

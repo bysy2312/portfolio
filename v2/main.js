@@ -1,9 +1,4 @@
-/* =========================================================
-   Look, See, Yes. — 피그마 캔버스 시안 동작
-   1) 손그림 떨림   2) 준비 → 땅! → 커서가 아트보드를 그림
-   3) 협업 커서 돌아다니기 + "you" 이름표   4) 선택 · 속성 패널
-   5) 레이어 hover 미리보기 · 검색   6) 캐릭터 스티커
-   ========================================================= */
+/* Home canvas interactions */
 
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const $ = (s, el = document) => el.querySelector(s);
@@ -14,15 +9,15 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const canvas = $(".canvas");
 const boards = $$(".board");
 
-/* ---------- 1. 손그림 떨림 ---------- */
+/* Wobble */
 const noise = $("#wobble-noise");
 if (noise && !reduceMotion) {
   let seed = 1;
   setInterval(() => { seed = (seed % 6) + 1; noise.setAttribute("seed", seed); }, 150);
 }
 
-/* 아트보드 단어 : 글자 길이에 맞게 viewBox 맞추기 */
-// round 13 : 세 단어를 같은 크기로 (가장 긴 단어 기준 + 여백) — 짧은 'Yes.' 만 커 보이던 것 정리
+/* Fit SVG word viewBox */
+// Same scale for all words (based on the longest)
 const fitWords = () => {
   const svgs = $$(".board__word");
   const boxes = svgs.map((svg) => svg.querySelector("text").getBBox());
@@ -36,7 +31,7 @@ const fitWords = () => {
 };
 document.fonts.ready.then(fitWords);
 
-/* 아트보드 선택 핸들 4개 */
+/* Selection handles */
 boards.forEach((b) => {
   ["tl", "tr", "bl", "br"].forEach((p) => {
     const h = document.createElement("span");
@@ -45,7 +40,7 @@ boards.forEach((b) => {
   });
 });
 
-/* ---------- 4. 선택 · 속성 패널 ---------- */
+/* Selection / props panel */
 const props = $(".props");
 const field = (k) => $(`[data-prop="${k}"]`, props);
 let selected = boards[0];
@@ -63,13 +58,12 @@ function showProps(d) {
 function select(b) {
   boards.forEach((x) => x.classList.toggle("is-selected", x === b));
   selected = b;
-  if (props && b.dataset.fill) props.style.setProperty("--panel", b.dataset.fill); // 호버한 프레임 색으로 패널 배경 변경
+  if (props && b.dataset.fill) props.style.setProperty("--panel", b.dataset.fill); // Panel background follows hovered board
   showProps(b.dataset);
 }
 boards.forEach((b) => b.addEventListener("mouseenter", () => select(b)));
 
-/* ---------- 6. 캐릭터 스티커 ---------- */
-// round 21 : 직접 그린 디자인 도구 친구들 (images/critters, 손그림)
+/* Critters */
 const STICKERS = [
   ["cursor", "커서", "29.5%", "61%", "1.4s"],
   ["pen", "펜툴", "33.3%", "10%", "1.6s"],
@@ -100,7 +94,7 @@ STICKERS.forEach(([key, label, x, y, d]) => {
   stickerLayer.appendChild(el);
 });
 
-/* ---------- 3. 협업 커서 ---------- */
+/* Collaborator cursors */
 const CURSOR_SVG = (c) =>
   `<svg viewBox="0 0 22 26"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L14 22.5 L10.5 15 L18 15 Z" fill="${c}" stroke="#161616" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const TEAM = [
@@ -122,7 +116,7 @@ const moveCursor = (el, x, y, dur) => {
   if (dur != null) el.style.transitionDuration = `${dur}s`;
   el.style.transform = `translate(${x}px, ${y}px)`;
 };
-// 캔버스 기준 좌표
+// Canvas-relative coordinates
 const rel = (node, fx = 0, fy = 0) => {
   const c = canvas.getBoundingClientRect();
   const r = node.getBoundingClientRect();
@@ -144,16 +138,16 @@ function roam() {
   });
 }
 
-// "you" 이름표가 실제 마우스를 따라감
+// "you" label follows the pointer
 const you = $(".you");
 canvas.addEventListener("pointermove", (e) => {
   const c = canvas.getBoundingClientRect();
   you.style.transform = `translate(${e.clientX - c.left}px, ${e.clientY - c.top}px)`;
 });
 
-/* ---------- 2. 준비 → 땅! → 그리기 ---------- */
+/* Intro sequence */
 const countdown = $(".countdown");
-// 글자를 한 자씩 span 으로 나눠서 따로 움찔거리게
+// Split into spans for per-letter wiggle
 const say = (txt, go = false) => {
   if (window.T) txt = window.T(txt);
   countdown.innerHTML = `<p class="${go ? "is-go" : ""}">${[...txt].map((ch, i) => ch === " " ? " " : `<span style="--i:${i}">${ch}</span>`).join("")}</p>`;
@@ -162,9 +156,9 @@ const say = (txt, go = false) => {
 const isMobile = () => window.innerWidth <= 820;
 
 async function introMobile() {
-  // 모바일 : 킥 문장 → 아트보드가 차례로 그려짐 (커서 없음)
+  // Mobile: headline, then boards (no cursors)
   await wait(200);
-  // round 15 : 킥 문장 (Look → Yes 로 이어지게)
+  // Headline
   say("한눈에 보고,");
   await wait(1100);
   say("바로 끄덕이게!", true);
@@ -176,16 +170,16 @@ async function introMobile() {
 
 async function intro() {
   const c = canvas.getBoundingClientRect();
-  // 출발 위치 : 캔버스 아래 가운데에 셋이 나란히
+  // Start positions: bottom center
   cursors.forEach((el, i) => moveCursor(el, c.width / 2 - 60 + i * 50, c.height - 70, 0));
   await wait(300);
-  // round 15 : 킥 문장 (Look → Yes 로 이어지게)
+  // Headline
   say("한눈에 보고,");
   await wait(1100);
   say("바로 끄덕이게!", true);
   await wait(1000);
   countdown.innerHTML = "";
-  // 각 커서가 자기 아트보드로 달려가서 드래그로 그림
+  // Each cursor drags out its board
   for (let i = 0; i < boards.length; i++) {
     const b = boards[i];
     const [x0, y0] = rel(b, 0, 0);
@@ -215,7 +209,7 @@ if (!reduceMotion && isMobile()) {
   intro();
 }
 
-/* ---------- 5. 레이어 hover 미리보기 · 검색 ---------- */
+/* Layer hover preview + search */
 const peek = $(".peek");
 const peekMedia = $(".peek__media");
 $$(".layer-list a").forEach((a) => {
@@ -254,7 +248,7 @@ search?.addEventListener("input", () => {
   empty.hidden = shown > 0;
 });
 
-/* ---------- 7. 끌어서 옮기기 : Frame · 캐릭터 (round 8) ---------- */
+/* Drag: boards and critters */
 let zTop = 20;
 function draggable(el) {
   let id = null, sx = 0, sy = 0, ox = 0, oy = 0, lim = null, moved = false, eatClick = false;
@@ -266,7 +260,7 @@ function draggable(el) {
     ox = parseFloat(el.style.getPropertyValue("--dx")) || 0;
     oy = parseFloat(el.style.getPropertyValue("--dy")) || 0;
     const c = canvas.getBoundingClientRect(), r = el.getBoundingClientRect();
-    lim = { l: c.left - r.left, r: c.right - r.right, t: c.top - r.top, b: c.bottom - r.bottom }; // 캔버스 밖으로 안 나가게
+    lim = { l: c.left - r.left, r: c.right - r.right, t: c.top - r.top, b: c.bottom - r.bottom }; // Clamp to canvas
     el.setPointerCapture(id);
   });
   el.addEventListener("pointermove", (e) => {
@@ -288,7 +282,7 @@ function draggable(el) {
   };
   el.addEventListener("pointerup", end);
   el.addEventListener("pointercancel", end);
-  // 끌고 난 뒤엔 클릭(캐릭터 말풍선)이 안 나가게
+  // Swallow the click after a drag
   el.addEventListener("click", (e) => { if (eatClick) { e.stopImmediatePropagation(); eatClick = false; } }, true);
 }
 if (!window.matchMedia("(max-width: 820px)").matches) [...boards, ...$$(".critter")].forEach(draggable);

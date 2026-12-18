@@ -1,14 +1,10 @@
-/* =========================================================
-   서브 페이지 공통 (소개 · 작업 · 카탈로그 · 연락하기)
-   style.css 위에 덧씌움
-   ========================================================= */
+/* Sub pages (about / works / detail). Loaded after style.css */
 
-/* 현재 페이지 키캡 */
+/* Active menu key */
 .keys[aria-current="page"] kbd { background: var(--yellow); transform: translateY(3px); box-shadow: 0 0 0 var(--ink); }
 .share[aria-current="page"] { transform: translateY(3px); box-shadow: 0 0 0 #C93F3F; }
 .layer-list a[aria-current="page"], .layer-list a.is-on { background: var(--yellow); }
 
-/* 서브 페이지 캔버스는 스크롤 */
 .canvas--scroll { overflow-y: auto; overflow-x: hidden; container-type: inline-size; }
 .page .you { position: fixed; }
 
@@ -20,14 +16,14 @@
 .sheet__lead { max-width: 520px; font-size: 16px; line-height: 1.6; font-weight: 600; }
 .canvas--scroll .board__label { color: var(--muted); }
 
-/* 아트보드 공통 카드 */
+/* Cards */
 .card {
   position: relative; rotate: var(--r, 0deg);
   padding: 28px; border-radius: 4px;
   transition: rotate .3s var(--bounce), translate .3s var(--bounce);
 }
 .card:hover { rotate: 0deg; translate: 0 -4px; }
-/* round 9 : 기울어진 큰 카드가 튕길 때 남던 잔상 → 카드를 자기 레이어로 올려서 깨끗하게 다시 그림 */
+/* Promote tilted cards to their own layer (repaint artifacts) */
 .card { will-change: rotate, translate; backface-visibility: hidden; }
 .canvas--scroll { isolation: isolate; }
 .card .board__label { position: absolute; bottom: 100%; left: 0; margin-bottom: 6px; }
@@ -36,7 +32,7 @@
 .card--coral { background: var(--coral); color: #fff; }
 .card.is-selected { outline: 2px solid var(--ink); outline-offset: 6px; }
 
-/* 포스트잇 */
+/* Sticky notes */
 .sticky-note {
   position: relative; rotate: var(--r, 0deg);
   padding: 22px 20px 20px; border-radius: 2px;
@@ -54,7 +50,7 @@
 .sticky-note dl { display: grid; grid-template-columns: 52px 1fr; gap: 6px 10px; }
 .sticky-note dt { font-weight: 800; }
 
-/* ---------- 작업 ---------- */
+/* Works */
 .works-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3cqw, 40px); align-items: start; }
 .work-card {
   position: relative; display: flex; flex-direction: column; gap: 10px;
@@ -97,7 +93,7 @@
 .sheet-table tbody tr { transition: background .15s; }
 .sheet-table tbody tr:hover { background: var(--yellow); }
 
-/* ---------- 카탈로그 ---------- */
+/* Catalog */
 .chips { display: flex; gap: 8px; }
 .chip {
   font: 700 14px/1 var(--font); padding: 9px 16px; border: 0; border-radius: 999px; cursor: pointer;
@@ -142,7 +138,7 @@
 .lightbox__cap { margin-top: 10px; font-weight: 800; font-size: 15px; }
 .lightbox__close { position: absolute; top: 8px; right: 8px; width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--ink); color: #fff; font: 700 22px/1 var(--font); cursor: pointer; }
 
-/* ---------- 소개 ---------- */
+/* About */
 .about-top { display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.6fr); gap: clamp(24px, 3cqw, 44px); align-items: start; margin-top: 18px; }
 .id-card { aspect-ratio: 3 / 4; display: flex; flex-direction: column; }
 .id-card__name { font: 900 clamp(32px, 4cqw, 48px)/.95 var(--font); letter-spacing: -.03em; }
@@ -175,7 +171,7 @@ kbd.key-wide:hover { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); b
 .next-board .board__label { position: absolute; bottom: 100%; left: 0; margin-bottom: 6px; font-size: 12px; letter-spacing: 0; }
 .next-board:hover { rotate: 0deg; translate: 6px 0; }
 
-/* ---------- 연락하기 ---------- */
+/* Contact */
 .contact { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(220px, .8fr); gap: clamp(24px, 4cqw, 56px); align-items: start; margin-top: 18px; }
 .knock { padding: 40px 40px 36px; }
 .knock__q { font: 900 clamp(36px, 5cqw, 64px)/1.1 var(--font); letter-spacing: -.03em; }
@@ -203,7 +199,7 @@ kbd.key-wide:hover { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); b
 .together span { padding-right: .6em; animation: marquee 18s linear infinite; }
 @keyframes marquee { to { translate: -100% 0; } }
 
-/* 등장 */
+/* Enter animation */
 .sheet > * { animation: rise .55s var(--bounce) both; }
 .sheet > *:nth-child(2) { animation-delay: .08s; }
 .sheet > *:nth-child(3) { animation-delay: .16s; }
@@ -211,7 +207,7 @@ kbd.key-wide:hover { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); b
 .sheet > *:nth-child(5) { animation-delay: .32s; }
 @keyframes rise { from { opacity: 0; translate: 0 24px; } }
 
-/* ---------- 반응형 ---------- */
+/* Responsive */
 @media (max-width: 1100px) {
   .works-grid, .cv { grid-template-columns: 1fr 1fr; }
   .cat { grid-template-columns: 1fr; }
@@ -231,9 +227,7 @@ kbd.key-wide:hover { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); b
   .together span { animation: none; }
 }
 
-/* =========================================================
-   작업 목록 (12-15 v2) : 녹색희망 탭 · 지지에스 썸네일 행 · SDF 배지와 괄호 프레임
-   ========================================================= */
+/* Works list */
 .wl { position: relative; background: #fff; padding: 28px clamp(20px, 3cqw, 40px) 36px; }
 .wl-corner { position: absolute; width: 56px; height: 56px; border: 0 solid var(--ink); pointer-events: none; }
 .wl-corner--tl { top: -8px; left: -8px; border-top-width: 6px; border-left-width: 6px; }
@@ -292,7 +286,7 @@ kbd.key-wide:hover { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); b
   .wl-go { display: none; }
 }
 
-/* 카탈로그 3행 + 넘겨 보기 */
+/* Catalog rows + lightbox */
 .cat-row { grid-template-columns: 42px minmax(0, .8fr) minmax(0, 1.6fr); padding: 22px 18px; }
 .cat-row__proj { font-size: 24px; letter-spacing: -.02em; }
 .cat-row__page { font-size: 15px; white-space: normal; }
@@ -305,7 +299,7 @@ kbd.key-wide:hover { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); b
 .lightbox__nav--prev { left: 10px; }
 .lightbox__nav--next { right: 10px; }
 
-/* 소개 : 이력서 내용 (12-15 오후) */
+/* About: CV */
 .cv .sticky-note dl { grid-template-columns: 1fr; gap: 2px; }
 .cv .sticky-note dt { font-size: 13px; font-variant-numeric: tabular-nums; }
 .cv .sticky-note dd { margin-bottom: 12px; }
@@ -345,20 +339,16 @@ kbd.key-wide:hover { transform: translateY(3px); box-shadow: 0 0 0 var(--ink); b
   .knock__mail { font-size: 20px; }
 }
 
-/* round 13 : 배너 썸네일은 자르지 않고 칸 안에 맞춤 */
 .wl-row--banner .wl-thumb { background: #F2F2F2; }
 .wl-row--banner .wl-thumb img { object-fit: cover; }
-/* round 40 : 배너 썸네일(16:9) 위아래 회색 여백 없애기 — 칸을 이미지 비율로 */
+/* Banner thumbnails keep 16:9 */
 .wl-row--banner .wl-thumb { aspect-ratio: 16 / 9; align-self: center; }
-/* round 40 : 숙련도 상·중·하 / High·Mid·Low 칸 폭 고정 → 줄마다 시작점 맞춤 */
+/* Skill level columns */
 html.is-en .skill__lv { grid-template-columns: repeat(3, 46px); }
 
 
 
-/* =========================================================
-   작업 : Figma 선택 프레임 (12-17 round 35)
-   프레임(파란 선택선 · 핸들 · 라벨 · 크기)은 그대로, 안쪽 목록만 스크롤
-   ========================================================= */
+/* Works frame: fixed frame, inner list scrolls */
 .page--works .canvas--scroll { overflow: hidden; }
 .page--works .sheet { height: 100%; padding: 40px clamp(28px, 3.4cqw, 52px) 46px; gap: 0; }
 .page--works .wl {
@@ -426,7 +416,7 @@ html.is-en .skill__lv { grid-template-columns: repeat(3, 46px); }
 .page--works .wl .handle--bl { bottom: -12px; left: -12px; }
 .page--works .wl .handle--br { bottom: -12px; right: -12px; }
 @media (max-width: 820px) { .page--works .wl .handle { display: none; } }
-/* round 36 : 선택 표시는 마우스를 올렸을 때만 (홈 보드와 같은 규칙) */
+/* Selection UI on hover/focus only */
 .page--works .wl { outline-color: transparent; transition: outline-color .15s; }
 .page--works .wl .handle, .page--works .wl-size { opacity: 0; transition: opacity .15s; }
 .page--works .wl:hover, .page--works .wl:focus-within { outline-color: var(--blue); }
